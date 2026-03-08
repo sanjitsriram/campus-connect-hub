@@ -19,12 +19,7 @@ const navByRole: Record<string, NavItem[]> = {
   principal: [
     { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
     { title: 'Departments', url: '/dashboard/departments', icon: Building2 },
-    { title: 'Faculty', url: '/dashboard/faculty', icon: UserCheck },
-    { title: 'Students', url: '/dashboard/students', icon: Users },
     { title: 'Admissions', url: '/dashboard/admissions', icon: UserPlus },
-    { title: 'Academics', url: '/dashboard/subjects', icon: BookOpen },
-    { title: 'Exams', url: '/dashboard/exams', icon: ClipboardCheck },
-    { title: 'Attendance', url: '/dashboard/attendance', icon: ClipboardList },
     { title: 'Results', url: '/dashboard/grades', icon: FileText },
     { title: 'Finances', url: '/dashboard/fees', icon: CreditCard },
     { title: 'Library', url: '/dashboard/library', icon: Library },

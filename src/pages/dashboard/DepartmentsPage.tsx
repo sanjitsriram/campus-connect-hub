@@ -16,7 +16,8 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Building2, Plus, Search, Pencil, Trash2, Users, GraduationCap, Crown, UserPlus, Copy, Check } from 'lucide-react';
+import { Building2, Plus, Search, Pencil, Trash2, Users, GraduationCap, Crown, UserPlus, Copy, Check, ChevronRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -63,6 +64,7 @@ function useHodProfiles(departments: Department[] | undefined) {
 
 export default function DepartmentsPage() {
   const { role } = useAuth();
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: departments, isLoading } = useDepartments();
   const { data: counts } = useDepartmentCounts();
@@ -222,14 +224,15 @@ export default function DepartmentsPage() {
           {filtered.map(dept => {
             const hodName = getHodName((dept as any).hod_user_id);
             return (
-              <Card key={dept.id} className="border-border/50 hover:border-border transition-colors group">
+              <Card key={dept.id} className="border-border/50 hover:border-border transition-colors group cursor-pointer"
+                onClick={() => navigate(`/dashboard/departments/${dept.id}`)}>
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/8 text-primary font-bold font-display text-xs">
                       {dept.code}
                     </div>
                     {canManage && (
-                      <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(dept)}>
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
@@ -253,7 +256,7 @@ export default function DepartmentsPage() {
                         <span className="text-muted-foreground">{hodName}</span>
                       </div>
                     ) : canManage ? (
-                      <Button variant="outline" size="sm" className="h-7 text-xs gap-1.5" onClick={() => openAssignHod(dept)}>
+                      <Button variant="outline" size="sm" className="h-7 text-xs gap-1.5" onClick={(e) => { e.stopPropagation(); openAssignHod(dept); }}>
                         <UserPlus className="h-3 w-3" /> Assign HOD
                       </Button>
                     ) : (
