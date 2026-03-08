@@ -17,9 +17,5 @@ export default function ProtectedRoute({ children }: { children: React.ReactNode
     return <Navigate to="/login" replace />;
   }
 
-  if (!role) {
-    return <Navigate to="/select-role" replace />;
-  }
-
   return <>{children}</>;
 }

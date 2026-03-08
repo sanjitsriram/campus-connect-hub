@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
-import SelectRole from "./pages/SelectRole";
+
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 import DashboardHome from "./pages/dashboard/DashboardHome";
@@ -52,7 +52,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/select-role" element={<SelectRole />} />
+            
             <Route path="/dashboard" element={<DL><DashboardHome /></DL>} />
             <Route path="/dashboard/departments" element={<DL><DepartmentsPage /></DL>} />
             <Route path="/dashboard/faculty" element={<DL><FacultyPage /></DL>} />
