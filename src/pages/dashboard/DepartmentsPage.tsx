@@ -64,6 +64,7 @@ function useHodProfiles(departments: Department[] | undefined) {
 
 export default function DepartmentsPage() {
   const { role } = useAuth();
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: departments, isLoading } = useDepartments();
   const { data: counts } = useDepartmentCounts();
