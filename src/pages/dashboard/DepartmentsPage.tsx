@@ -232,7 +232,7 @@ export default function DepartmentsPage() {
                       {dept.code}
                     </div>
                     {canManage && (
-                      <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(dept)}>
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
