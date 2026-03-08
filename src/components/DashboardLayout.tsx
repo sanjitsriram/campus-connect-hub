@@ -42,15 +42,15 @@ const navByRole: Record<string, NavItem[]> = {
   ],
   hod: [
     { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
-    { title: 'Department', url: '/dashboard/departments', icon: Building2 },
     { title: 'Faculty', url: '/dashboard/faculty', icon: UserCheck },
     { title: 'Students', url: '/dashboard/students', icon: Users },
     { title: 'Subjects', url: '/dashboard/subjects', icon: BookOpen },
     { title: 'Attendance', url: '/dashboard/attendance', icon: ClipboardList },
     { title: 'Grades', url: '/dashboard/grades', icon: FileText },
     { title: 'Timetable', url: '/dashboard/timetable', icon: Clock },
-    { title: 'Events', url: '/dashboard/events', icon: Calendar },
+    { title: 'Exams', url: '/dashboard/exams', icon: ClipboardCheck },
     { title: 'Notices', url: '/dashboard/notices', icon: Bell },
+    { title: 'Events', url: '/dashboard/events', icon: Calendar },
   ],
   professor: [
     { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
