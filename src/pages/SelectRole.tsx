@@ -17,10 +17,17 @@ const roles = [
 ];
 
 const SelectRole = () => {
-  const { user } = useAuth();
+  const { user, role, loading } = useAuth();
   const [selected, setSelected] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
+
+  // Redirect if user already has a role
+  useEffect(() => {
+    if (!loading && role) {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [loading, role, navigate]);
 
   const handleSubmit = async () => {
     if (!selected || !user) return;
