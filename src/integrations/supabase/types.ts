@@ -272,6 +272,7 @@ export type Database = {
           code: string
           created_at: string
           description: string | null
+          hod_user_id: string | null
           id: string
           name: string
           updated_at: string
@@ -280,6 +281,7 @@ export type Database = {
           code: string
           created_at?: string
           description?: string | null
+          hod_user_id?: string | null
           id?: string
           name: string
           updated_at?: string
@@ -288,6 +290,7 @@ export type Database = {
           code?: string
           created_at?: string
           description?: string | null
+          hod_user_id?: string | null
           id?: string
           name?: string
           updated_at?: string
@@ -1382,6 +1385,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      get_faculty_department_id: { Args: { _user_id: string }; Returns: string }
+      get_hod_department_id: { Args: { _user_id: string }; Returns: string }
       get_user_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
@@ -1391,6 +1396,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_hod_of_department: {
+        Args: { _department_id: string; _user_id: string }
         Returns: boolean
       }
     }
