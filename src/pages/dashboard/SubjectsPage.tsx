@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useAuth } from '@/contexts/AuthContext';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -17,8 +18,26 @@ import { BookOpen, Plus, Search, Filter, Pencil, Trash2, GraduationCap } from 'l
 const container = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.03 } } };
 const item = { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } };
 
+function useMyDeptId(role: string | null, userId: string | undefined) {
+  return useQuery({
+    queryKey: ['my-dept', userId, role],
+    queryFn: async () => {
+      if (role === 'hod') {
+        const { data } = await supabase.rpc('get_hod_department_id', { _user_id: userId! });
+        return data as string | null;
+      }
+      return null;
+    },
+    enabled: role === 'hod' && !!userId,
+  });
+}
+
 export default function SubjectsPage() {
+  const { role, user } = useAuth();
   const qc = useQueryClient();
+  const { data: myDeptId } = useMyDeptId(role, user?.id);
+  const isScoped = role === 'hod';
+
   const [search, setSearch] = useState('');
   const [deptFilter, setDeptFilter] = useState('all');
   const [semFilter, setSemFilter] = useState('all');
@@ -28,16 +47,15 @@ export default function SubjectsPage() {
 
   const { data: departments = [] } = useQuery({
     queryKey: ['departments'],
-    queryFn: async () => {
-      const { data } = await supabase.from('departments').select('id, name, code').order('name');
-      return data || [];
-    },
+    queryFn: async () => { const { data } = await supabase.from('departments').select('id, name, code').order('name'); return data || []; },
   });
 
   const { data: faculty = [] } = useQuery({
-    queryKey: ['faculty-list'],
+    queryKey: ['faculty-for-subjects', isScoped ? myDeptId : 'all'],
     queryFn: async () => {
-      const { data } = await supabase.from('faculty').select('id, employee_id, designation, user_id, department_id');
+      let q = supabase.from('faculty').select('id, employee_id, designation, user_id, department_id');
+      if (isScoped && myDeptId) q = q.eq('department_id', myDeptId);
+      const { data } = await q;
       if (!data) return [];
       const userIds = data.map(f => f.user_id);
       const { data: profiles } = await supabase.from('profiles').select('user_id, full_name').in('user_id', userIds);
@@ -47,9 +65,11 @@ export default function SubjectsPage() {
   });
 
   const { data: subjects = [], isLoading } = useQuery({
-    queryKey: ['subjects'],
+    queryKey: ['subjects', isScoped ? myDeptId : 'all'],
     queryFn: async () => {
-      const { data } = await supabase.from('subjects').select('*, departments:department_id(name, code)').order('semester').order('name');
+      let q = supabase.from('subjects').select('*, departments:department_id(name, code)');
+      if (isScoped && myDeptId) q = q.eq('department_id', myDeptId);
+      const { data } = await q.order('semester').order('name');
       return data || [];
     },
   });
@@ -57,11 +77,8 @@ export default function SubjectsPage() {
   const saveMutation = useMutation({
     mutationFn: async (values: typeof form) => {
       const payload = {
-        name: values.name,
-        code: values.code,
-        credits: values.credits,
-        semester: values.semester,
-        department_id: values.department_id || null,
+        name: values.name, code: values.code, credits: values.credits, semester: values.semester,
+        department_id: (isScoped && myDeptId) ? myDeptId : (values.department_id || null),
         faculty_id: values.faculty_id || null,
       };
       if (editing) {
@@ -72,31 +89,17 @@ export default function SubjectsPage() {
         if (error) throw error;
       }
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['subjects'] });
-      toast.success(editing ? 'Subject updated' : 'Subject created');
-      resetForm();
-    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['subjects'] }); toast.success(editing ? 'Subject updated' : 'Subject created'); resetForm(); },
     onError: (e: any) => toast.error(e.message),
   });
 
   const deleteMutation = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from('subjects').delete().eq('id', id);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['subjects'] });
-      toast.success('Subject deleted');
-    },
+    mutationFn: async (id: string) => { const { error } = await supabase.from('subjects').delete().eq('id', id); if (error) throw error; },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['subjects'] }); toast.success('Subject deleted'); },
     onError: (e: any) => toast.error(e.message),
   });
 
-  const resetForm = () => {
-    setForm({ name: '', code: '', credits: 3, semester: 1, department_id: '', faculty_id: '' });
-    setEditing(null);
-    setDialogOpen(false);
-  };
+  const resetForm = () => { setForm({ name: '', code: '', credits: 3, semester: 1, department_id: '', faculty_id: '' }); setEditing(null); setDialogOpen(false); };
 
   const openEdit = (s: any) => {
     setEditing(s);
@@ -106,32 +109,31 @@ export default function SubjectsPage() {
 
   const filtered = subjects.filter((s: any) => {
     if (search && !s.name.toLowerCase().includes(search.toLowerCase()) && !s.code.toLowerCase().includes(search.toLowerCase())) return false;
-    if (deptFilter !== 'all' && s.department_id !== deptFilter) return false;
+    if (!isScoped && deptFilter !== 'all' && s.department_id !== deptFilter) return false;
     if (semFilter !== 'all' && s.semester !== Number(semFilter)) return false;
     return true;
   });
 
   const facultyName = (fid: string) => faculty.find(f => f.id === fid)?.full_name || '—';
+  const totalCredits = filtered.reduce((s: number, sub: any) => s + sub.credits, 0);
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
       <motion.div variants={item} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold font-display flex items-center gap-2">
-            <BookOpen className="h-6 w-6 text-primary" /> Academics & Subjects
+            <BookOpen className="h-6 w-6 text-primary" /> Subjects
           </h1>
-          <p className="text-sm text-muted-foreground mt-1">{subjects.length} subjects across all departments</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            {filtered.length} subjects · {totalCredits} total credits
+          </p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={(v) => { if (!v) resetForm(); setDialogOpen(v); }}>
           <DialogTrigger asChild>
-            <Button className="btn-gradient text-white gap-2 rounded-xl">
-              <Plus className="h-4 w-4" /> Add Subject
-            </Button>
+            <Button className="btn-gradient text-white gap-2 rounded-xl"><Plus className="h-4 w-4" /> Add Subject</Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-md">
-            <DialogHeader>
-              <DialogTitle>{editing ? 'Edit Subject' : 'New Subject'}</DialogTitle>
-            </DialogHeader>
+            <DialogHeader><DialogTitle>{editing ? 'Edit Subject' : 'New Subject'}</DialogTitle></DialogHeader>
             <form onSubmit={(e) => { e.preventDefault(); saveMutation.mutate(form); }} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div><Label>Subject Name</Label><Input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} required /></div>
@@ -140,13 +142,15 @@ export default function SubjectsPage() {
               <div className="grid grid-cols-3 gap-3">
                 <div><Label>Credits</Label><Input type="number" min={1} max={10} value={form.credits} onChange={e => setForm(p => ({ ...p, credits: Number(e.target.value) }))} /></div>
                 <div><Label>Semester</Label><Input type="number" min={1} max={8} value={form.semester} onChange={e => setForm(p => ({ ...p, semester: Number(e.target.value) }))} /></div>
-                <div>
-                  <Label>Department</Label>
-                  <Select value={form.department_id} onValueChange={v => setForm(p => ({ ...p, department_id: v }))}>
-                    <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-                    <SelectContent>{departments.map((d: any) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}</SelectContent>
-                  </Select>
-                </div>
+                {!isScoped && (
+                  <div>
+                    <Label>Department</Label>
+                    <Select value={form.department_id} onValueChange={v => setForm(p => ({ ...p, department_id: v }))}>
+                      <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
+                      <SelectContent>{departments.map((d: any) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}</SelectContent>
+                    </Select>
+                  </div>
+                )}
               </div>
               <div>
                 <Label>Assigned Faculty</Label>
@@ -168,13 +172,15 @@ export default function SubjectsPage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input placeholder="Search subjects..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9 rounded-xl" />
         </div>
-        <Select value={deptFilter} onValueChange={setDeptFilter}>
-          <SelectTrigger className="w-[180px] rounded-xl"><Filter className="h-3.5 w-3.5 mr-2" /><SelectValue placeholder="Department" /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Departments</SelectItem>
-            {departments.map((d: any) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
-          </SelectContent>
-        </Select>
+        {!isScoped && (
+          <Select value={deptFilter} onValueChange={setDeptFilter}>
+            <SelectTrigger className="w-[180px] rounded-xl"><Filter className="h-3.5 w-3.5 mr-2" /><SelectValue placeholder="Department" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Departments</SelectItem>
+              {departments.map((d: any) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        )}
         <Select value={semFilter} onValueChange={setSemFilter}>
           <SelectTrigger className="w-[140px] rounded-xl"><SelectValue placeholder="Semester" /></SelectTrigger>
           <SelectContent>
@@ -190,7 +196,6 @@ export default function SubjectsPage() {
         <Card className="glass-card rounded-2xl"><CardContent className="flex flex-col items-center justify-center py-16">
           <BookOpen className="h-12 w-12 text-muted-foreground/30 mb-3" />
           <p className="text-muted-foreground font-medium">No subjects found</p>
-          <Button variant="link" className="mt-2 text-primary" onClick={() => setDialogOpen(true)}>Add Subject →</Button>
         </CardContent></Card>
       ) : (
         <motion.div variants={container} initial="hidden" animate="show" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
