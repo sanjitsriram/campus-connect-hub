@@ -208,26 +208,26 @@ const Login = () => {
               </span>
             </div>
 
-            <form onSubmit={isSignup ? handleSignup : handleLogin} className="space-y-4">
+            <form onSubmit={isSignup ? handleSignup : handleLogin} className="space-y-5">
               <AnimatePresence mode="wait">
                 {isSignup && (
                   <motion.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="space-y-4 overflow-hidden"
+                    className="space-y-5 overflow-hidden"
                   >
-                    <div className="space-y-1.5">
-                      <Label htmlFor="fullName" className="text-xs font-medium text-muted-foreground">Full Name</Label>
-                      <div className="relative">
-                        <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/50" />
-                        <Input id="fullName" placeholder="Dr. John Doe" value={fullName} onChange={e => setFullName(e.target.value)} className="h-11 pl-10 rounded-lg bg-muted/30 border-border focus:bg-background focus:border-primary/50 transition-all" required />
+                    <div className="space-y-2">
+                      <Label htmlFor="fullName">Full Name</Label>
+                      <div className="relative group">
+                        <User className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
+                        <Input id="fullName" placeholder="Dr. John Doe" value={fullName} onChange={e => setFullName(e.target.value)} className="pl-11 bg-muted/20 border-border/80 hover:border-border focus-visible:bg-background" required />
                       </div>
                     </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="role" className="text-xs font-medium text-muted-foreground">Role</Label>
+                    <div className="space-y-2">
+                      <Label htmlFor="role">Your Role</Label>
                       <Select value={role} onValueChange={setRole}>
-                        <SelectTrigger className="h-11 rounded-lg bg-muted/30 border-border focus:border-primary/50"><SelectValue /></SelectTrigger>
+                        <SelectTrigger className="bg-muted/20 border-border/80 hover:border-border"><SelectValue /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="principal">👑 Principal</SelectItem>
                           <SelectItem value="admin">⚙️ Admin / Staff</SelectItem>
@@ -242,44 +242,44 @@ const Login = () => {
                 )}
               </AnimatePresence>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="email" className="text-xs font-medium text-muted-foreground">Email Address</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/50" />
-                  <Input id="email" type="email" placeholder="you@institution.edu" value={email} onChange={e => setEmail(e.target.value)} className="h-11 pl-10 rounded-lg bg-muted/30 border-border focus:bg-background focus:border-primary/50 transition-all" required />
+              <div className="space-y-2">
+                <Label htmlFor="email">Email Address</Label>
+                <div className="relative group">
+                  <Mail className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
+                  <Input id="email" type="email" placeholder="you@institution.edu" value={email} onChange={e => setEmail(e.target.value)} className="pl-11 bg-muted/20 border-border/80 hover:border-border focus-visible:bg-background" required />
                 </div>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="password" className="text-xs font-medium text-muted-foreground">Password</Label>
+                  <Label htmlFor="password">Password</Label>
                   {!isSignup && (
-                    <button type="button" className="text-[11px] font-medium text-primary hover:underline">Forgot?</button>
+                    <button type="button" className="text-[11px] font-semibold text-primary hover:underline">Forgot password?</button>
                   )}
                 </div>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/50" />
+                <div className="relative group">
+                  <Lock className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
                   <Input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
-                    placeholder="••••••••"
+                    placeholder="Min. 6 characters"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
-                    className="h-11 pl-10 pr-11 rounded-lg bg-muted/30 border-border focus:bg-background focus:border-primary/50 transition-all"
+                    className="pl-11 pr-11 bg-muted/20 border-border/80 hover:border-border focus-visible:bg-background"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/30 hover:text-muted-foreground transition-colors"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
                   </button>
                 </div>
               </div>
 
               <Button
                 type="submit"
-                className="h-11 w-full gap-2 text-sm font-semibold shadow-lg shadow-primary/20 rounded-lg transition-all active:scale-[0.98]"
+                className="h-11 w-full gap-2 text-sm font-bold shadow-lg shadow-primary/20 rounded-lg transition-all active:scale-[0.98] mt-1"
                 disabled={loading}
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : (
