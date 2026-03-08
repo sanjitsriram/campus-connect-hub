@@ -149,6 +149,3 @@ export default function SettingsPage() {
     </motion.div>
   );
 }
-
-// Need Badge import
-import { Badge } from '@/components/ui/badge';
