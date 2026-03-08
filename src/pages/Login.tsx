@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
-import { GraduationCap, Loader2, Mail, Lock, User, ArrowLeft, Eye, EyeOff, Shield, CheckCircle2, ArrowRight } from 'lucide-react';
+import { GraduationCap, Loader2, Mail, Lock, User, ArrowLeft, Eye, EyeOff, Shield, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -74,29 +74,35 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col md:flex-row bg-background">
-      {/* Left panel — branding */}
-      <div className="hidden md:flex md:w-[45%] lg:w-1/2 relative overflow-hidden bg-[hsl(var(--sidebar-background))] items-center justify-center p-12">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,hsl(var(--primary)/0.15),transparent)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,hsl(var(--accent)/0.1),transparent)]" />
+    <div className="flex min-h-[100dvh] flex-col md:flex-row">
+      {/* Left panel — premium gradient branding */}
+      <div className="hidden md:flex md:w-[45%] lg:w-1/2 relative overflow-hidden items-center justify-center p-12"
+        style={{ background: 'linear-gradient(135deg, hsl(235 28% 9%), hsl(239 40% 15%), hsl(270 30% 12%))' }}
+      >
+        {/* Soft blur orbs */}
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute top-[10%] left-[20%] h-[300px] w-[300px] rounded-full bg-primary/15 blur-[120px]" />
+          <div className="absolute bottom-[15%] right-[10%] h-[250px] w-[250px] rounded-full bg-accent/10 blur-[100px]" />
+          <div className="absolute top-[60%] left-[60%] h-[200px] w-[200px] rounded-full bg-secondary/8 blur-[80px]" />
+        </div>
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:48px_48px]" />
-        
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="relative z-10 max-w-md"
         >
-          <div className="mb-10 flex h-12 w-12 items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/30">
-            <GraduationCap className="h-6 w-6 text-primary-foreground" />
+          <div className="mb-10 flex h-12 w-12 items-center justify-center rounded-xl btn-gradient">
+            <GraduationCap className="h-6 w-6 text-white" />
           </div>
           <h1 className="mb-4 text-3xl font-extrabold font-display leading-tight text-white lg:text-4xl">
-            Campus<span className="text-primary">Hub</span>
+            Campus<span className="text-primary-foreground/60">Hub</span>
           </h1>
-          <p className="text-base text-white/60 leading-relaxed mb-10">
+          <p className="text-base text-white/50 leading-relaxed mb-10">
             The complete management platform for modern engineering institutions. Streamline every workflow.
           </p>
-          
+
           <div className="space-y-4">
             {[
               'Role-based dashboards for 6 user types',
@@ -113,26 +119,26 @@ const Login = () => {
                 <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/20">
                   <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
                 </div>
-                <span className="text-sm text-white/70 font-medium">{text}</span>
+                <span className="text-sm text-white/60 font-medium">{text}</span>
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-12 flex items-center gap-3 rounded-xl bg-white/5 border border-white/8 p-4">
+          <div className="mt-12 flex items-center gap-3 rounded-xl bg-white/5 border border-white/8 backdrop-blur-sm p-4">
             <div className="flex -space-x-2">
               {['bg-primary', 'bg-accent', 'bg-secondary'].map((bg, i) => (
-                <div key={i} className={cn('h-8 w-8 rounded-full border-2 border-[hsl(var(--sidebar-background))] flex items-center justify-center', bg)}>
+                <div key={i} className={cn('h-8 w-8 rounded-full border-2 border-[hsl(235,28%,9%)] flex items-center justify-center', bg)}>
                   <span className="text-[10px] font-bold text-white">{['S', 'F', 'P'][i]}</span>
                 </div>
               ))}
             </div>
             <div>
-              <div className="text-xs font-semibold text-white/90">500+ Active Users</div>
+              <div className="text-xs font-semibold text-white/80">500+ Active Users</div>
               <div className="flex items-center gap-0.5 mt-0.5">
                 {[...Array(5)].map((_, i) => (
-                  <div key={i} className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                  <div key={i} className="h-1.5 w-1.5 rounded-full bg-accent" />
                 ))}
-                <span className="text-[10px] text-white/40 ml-1">4.9/5</span>
+                <span className="text-[10px] text-white/30 ml-1">4.9/5</span>
               </div>
             </div>
           </div>
@@ -142,25 +148,30 @@ const Login = () => {
       {/* Right panel — form */}
       <div className="flex flex-1 flex-col min-h-[100dvh] md:min-h-0">
         {/* Mobile header */}
-        <div className="relative overflow-hidden bg-[hsl(var(--sidebar-background))] px-5 pb-8 pt-12 md:hidden">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,hsl(var(--primary)/0.15),transparent)]" />
+        <div className="relative overflow-hidden px-5 pb-8 pt-12 md:hidden"
+          style={{ background: 'linear-gradient(135deg, hsl(235 28% 9%), hsl(239 40% 15%))' }}
+        >
+          <div className="pointer-events-none absolute inset-0">
+            <div className="absolute top-0 right-0 h-[200px] w-[200px] rounded-full bg-primary/15 blur-[80px]" />
+            <div className="absolute bottom-0 left-0 h-[150px] w-[150px] rounded-full bg-accent/10 blur-[60px]" />
+          </div>
           <div className="relative z-10">
             <Link to="/" className="inline-flex items-center gap-2 mb-6">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary shadow-md shadow-primary/30">
-                <GraduationCap className="h-5 w-5 text-primary-foreground" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg btn-gradient">
+                <GraduationCap className="h-5 w-5 text-white" />
               </div>
               <span className="text-base font-bold font-display text-white">
-                Campus<span className="text-primary-foreground/70">Hub</span>
+                Campus<span className="text-white/60">Hub</span>
               </span>
             </Link>
             <h2 className="text-xl font-extrabold font-display text-white">
               {isSignup ? 'Create Account' : 'Welcome Back'}
             </h2>
-            <p className="mt-1 text-sm text-white/50">
+            <p className="mt-1 text-sm text-white/40">
               {isSignup ? 'Join your institution' : 'Sign in to continue'}
             </p>
           </div>
-          <div className="absolute -bottom-1 left-0 right-0 h-5 bg-background rounded-t-[20px]" />
+          <div className="absolute -bottom-1 left-0 right-0 h-5 rounded-t-[20px]" style={{ background: 'linear-gradient(135deg, hsl(0 0% 99%), hsl(220 14% 93%))' }} />
         </div>
 
         {/* Form */}
@@ -186,7 +197,7 @@ const Login = () => {
 
             <Button
               variant="outline"
-              className="mb-5 h-11 w-full gap-2.5 text-sm font-medium rounded-lg border-border hover:bg-muted/50 transition-all active:scale-[0.98]"
+              className="mb-5 h-11 w-full gap-2.5 text-sm font-medium rounded-xl glass border-border/60 hover:bg-muted/30 transition-all active:scale-[0.98]"
               onClick={handleGoogleSignIn}
               disabled={googleLoading}
             >
@@ -202,8 +213,8 @@ const Login = () => {
             </Button>
 
             <div className="relative mb-5">
-              <Separator />
-              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-background px-3 text-[11px] text-muted-foreground uppercase tracking-wider font-medium">
+              <Separator className="bg-border/60" />
+              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 text-[11px] text-muted-foreground uppercase tracking-wider font-medium" style={{ background: 'linear-gradient(135deg, hsl(0 0% 99%), hsl(220 14% 93%))' }}>
                 or
               </span>
             </div>
@@ -221,13 +232,13 @@ const Login = () => {
                       <Label htmlFor="fullName">Full Name</Label>
                       <div className="relative group">
                         <User className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
-                        <Input id="fullName" placeholder="Dr. John Doe" value={fullName} onChange={e => setFullName(e.target.value)} className="pl-11 bg-muted/20 border-border/80 hover:border-border focus-visible:bg-background" required />
+                        <Input id="fullName" placeholder="Dr. John Doe" value={fullName} onChange={e => setFullName(e.target.value)} className="pl-11 glass border-border/60 hover:border-primary/30 focus-visible:border-primary/50 focus-visible:shadow-[0_0_0_3px_hsl(var(--primary)/0.08)]" required />
                       </div>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="role">Your Role</Label>
                       <Select value={role} onValueChange={setRole}>
-                        <SelectTrigger className="bg-muted/20 border-border/80 hover:border-border"><SelectValue /></SelectTrigger>
+                        <SelectTrigger className="glass border-border/60 hover:border-primary/30"><SelectValue /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="principal">👑 Principal</SelectItem>
                           <SelectItem value="admin">⚙️ Admin / Staff</SelectItem>
@@ -246,7 +257,7 @@ const Login = () => {
                 <Label htmlFor="email">Email Address</Label>
                 <div className="relative group">
                   <Mail className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
-                  <Input id="email" type="email" placeholder="you@institution.edu" value={email} onChange={e => setEmail(e.target.value)} className="pl-11 bg-muted/20 border-border/80 hover:border-border focus-visible:bg-background" required />
+                  <Input id="email" type="email" placeholder="you@institution.edu" value={email} onChange={e => setEmail(e.target.value)} className="pl-11 glass border-border/60 hover:border-primary/30 focus-visible:border-primary/50 focus-visible:shadow-[0_0_0_3px_hsl(var(--primary)/0.08)]" required />
                 </div>
               </div>
               <div className="space-y-2">
@@ -264,7 +275,7 @@ const Login = () => {
                     placeholder="Min. 6 characters"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
-                    className="pl-11 pr-11 bg-muted/20 border-border/80 hover:border-border focus-visible:bg-background"
+                    className="pl-11 pr-11 glass border-border/60 hover:border-primary/30 focus-visible:border-primary/50 focus-visible:shadow-[0_0_0_3px_hsl(var(--primary)/0.08)]"
                     required
                   />
                   <button
@@ -277,9 +288,9 @@ const Login = () => {
                 </div>
               </div>
 
-              <Button
+              <button
                 type="submit"
-                className="h-11 w-full gap-2 text-sm font-bold shadow-lg shadow-primary/20 rounded-lg transition-all active:scale-[0.98] mt-1"
+                className="btn-gradient h-11 w-full rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98] mt-1"
                 disabled={loading}
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : (
@@ -288,7 +299,7 @@ const Login = () => {
                     <ArrowRight className="h-4 w-4" />
                   </>
                 )}
-              </Button>
+              </button>
             </form>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
