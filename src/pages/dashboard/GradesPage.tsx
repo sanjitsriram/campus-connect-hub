@@ -21,7 +21,7 @@ export default function GradesPage() {
     queryKey: ['grades-stats', typeFilter],
     queryFn: async () => {
       let query = supabase.from('grades').select('obtained_marks, max_marks, grade_type, student_id, subject_id');
-      if (typeFilter !== 'all') query = query.eq('grade_type', typeFilter);
+      if (typeFilter !== 'all') query = query.eq('grade_type', typeFilter as any);
       const { data: grades = [] } = await query;
 
       const total = grades?.length || 0;

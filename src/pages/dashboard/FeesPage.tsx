@@ -54,7 +54,7 @@ export default function FeesPage() {
     queryKey: ['fees-records', statusFilter, search],
     queryFn: async () => {
       let query = supabase.from('fees').select('*, students:student_id(enrollment_number, user_id)').order('due_date', { ascending: false });
-      if (statusFilter !== 'all') query = query.eq('status', statusFilter);
+      if (statusFilter !== 'all') query = query.eq('status', statusFilter as any);
       const { data } = await query;
       if (!data) return [];
       
