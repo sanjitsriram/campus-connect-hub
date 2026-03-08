@@ -52,7 +52,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/select-role" element={<SelectRole />} />
+            
             <Route path="/dashboard" element={<DL><DashboardHome /></DL>} />
             <Route path="/dashboard/departments" element={<DL><DepartmentsPage /></DL>} />
             <Route path="/dashboard/faculty" element={<DL><FacultyPage /></DL>} />
