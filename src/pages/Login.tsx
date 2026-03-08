@@ -19,7 +19,7 @@ const loginSchema = z.object({
 
 const signupSchema = loginSchema.extend({
   fullName: z.string().trim().min(1, 'Name is required').max(100),
-  role: z.enum(['student', 'professor', 'hod', 'admin', 'parent']),
+  role: z.enum(['student', 'professor', 'hod', 'admin', 'parent', 'principal']),
 });
 
 const Login = () => {
@@ -168,6 +168,7 @@ const Login = () => {
                   <Select value={role} onValueChange={setRole}>
                     <SelectTrigger className="h-11"><SelectValue /></SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="principal">👑 Principal</SelectItem>
                       <SelectItem value="student">🎓 Student</SelectItem>
                       <SelectItem value="professor">👨‍🏫 Professor</SelectItem>
                       <SelectItem value="hod">🏛️ Head of Department</SelectItem>

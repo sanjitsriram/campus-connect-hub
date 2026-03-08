@@ -646,7 +646,13 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "student" | "professor" | "hod" | "admin" | "parent"
+      app_role:
+        | "student"
+        | "professor"
+        | "hod"
+        | "admin"
+        | "parent"
+        | "principal"
       attendance_status: "present" | "absent" | "late" | "excused"
       fee_status: "paid" | "pending" | "overdue" | "partial"
       grade_type:
@@ -783,7 +789,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["student", "professor", "hod", "admin", "parent"],
+      app_role: ["student", "professor", "hod", "admin", "parent", "principal"],
       attendance_status: ["present", "absent", "late", "excused"],
       fee_status: ["paid", "pending", "overdue", "partial"],
       grade_type: [

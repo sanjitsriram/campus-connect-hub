@@ -59,6 +59,12 @@ const App = () => (
             <Route path="/dashboard/notices" element={
               <ProtectedRoute><DashboardLayout><PlaceholderPage title="Notices" /></DashboardLayout></ProtectedRoute>
             } />
+            <Route path="/dashboard/analytics" element={
+              <ProtectedRoute><DashboardLayout><PlaceholderPage title="Analytics & Reports" /></DashboardLayout></ProtectedRoute>
+            } />
+            <Route path="/dashboard/settings" element={
+              <ProtectedRoute><DashboardLayout><PlaceholderPage title="College Settings" /></DashboardLayout></ProtectedRoute>
+            } />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
