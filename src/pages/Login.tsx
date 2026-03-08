@@ -168,6 +168,7 @@ const Login = () => {
                   <Select value={role} onValueChange={setRole}>
                     <SelectTrigger className="h-11"><SelectValue /></SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="principal">👑 Principal</SelectItem>
                       <SelectItem value="student">🎓 Student</SelectItem>
                       <SelectItem value="professor">👨‍🏫 Professor</SelectItem>
                       <SelectItem value="hod">🏛️ Head of Department</SelectItem>
