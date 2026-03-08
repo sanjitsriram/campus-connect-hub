@@ -7,6 +7,8 @@ import {
   LayoutDashboard, Users, BookOpen, Calendar, Bell, CreditCard,
   Clock, Building2, GraduationCap, LogOut, UserCheck, FileText, ClipboardList,
   Crown, BarChart3, Settings, Menu, X, ChevronLeft, Search,
+  UserPlus, ClipboardCheck, Library, Building, Bus, Briefcase, Trophy,
+  MessageSquare, Award, Shield, Package,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
