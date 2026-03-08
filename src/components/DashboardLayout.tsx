@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
@@ -72,7 +72,6 @@ function AppSidebar() {
   const { role, profile, signOut } = useAuth();
   const { state } = useSidebar();
   const collapsed = state === 'collapsed';
-  const location = useLocation();
   const navigate = useNavigate();
   const items = navByRole[role || 'student'] || navByRole.student;
 
@@ -80,19 +79,19 @@ function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarContent>
         {/* Logo */}
-        <div className="flex items-center gap-3 px-4 py-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary">
-            <GraduationCap className="h-5 w-5 text-sidebar-primary-foreground" />
+        <div className="flex items-center gap-2.5 px-4 py-4 border-b border-sidebar-border">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary shadow-lg shadow-sidebar-primary/20">
+            <GraduationCap className="h-4 w-4 text-sidebar-primary-foreground" />
           </div>
           {!collapsed && (
-            <span className="text-lg font-bold text-sidebar-foreground" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
-              CampusHub
-            </span>
+            <span className="text-base font-bold text-sidebar-foreground font-display">CampusHub</span>
           )}
         </div>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-[10px] uppercase tracking-wider text-sidebar-foreground/40">
+            Navigation
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
@@ -101,11 +100,11 @@ function AppSidebar() {
                     <NavLink
                       to={item.url}
                       end={item.url === '/dashboard'}
-                      className="hover:bg-sidebar-accent/50"
+                      className="rounded-lg hover:bg-sidebar-accent/60 transition-colors"
                       activeClassName="bg-sidebar-accent text-sidebar-primary font-medium"
                     >
-                      <item.icon className="mr-2 h-4 w-4" />
-                      {!collapsed && <span>{item.title}</span>}
+                      <item.icon className="mr-2.5 h-4 w-4" />
+                      {!collapsed && <span className="text-sm">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -114,28 +113,28 @@ function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {/* User info at bottom */}
-        <div className="mt-auto border-t border-sidebar-border p-4">
-          <div className="flex items-center gap-3">
+        {/* User info */}
+        <div className="mt-auto border-t border-sidebar-border p-3">
+          <div className="flex items-center gap-2.5 rounded-lg bg-sidebar-accent/40 p-2.5">
             <Avatar className="h-8 w-8">
-              <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
+              <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs font-medium">
                 {(profile?.full_name || 'U').charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
             {!collapsed && (
               <div className="flex-1 overflow-hidden">
                 <p className="truncate text-sm font-medium text-sidebar-foreground">{profile?.full_name || 'User'}</p>
-                <p className="truncate text-xs capitalize text-sidebar-foreground/60">{role}</p>
+                <p className="truncate text-[10px] uppercase tracking-wider text-sidebar-foreground/50">{role}</p>
               </div>
             )}
           </div>
           <Button
             variant="ghost"
             size="sm"
-            className="mt-2 w-full justify-start text-sidebar-foreground/70 hover:text-sidebar-foreground"
+            className="mt-1.5 w-full justify-start gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/40"
             onClick={() => { signOut(); navigate('/'); }}
           >
-            <LogOut className="mr-2 h-4 w-4" />
+            <LogOut className="h-3.5 w-3.5" />
             {!collapsed && 'Sign Out'}
           </Button>
         </div>
@@ -145,18 +144,21 @@ function AppSidebar() {
 }
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
+  const { role } = useAuth();
+
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full">
         <AppSidebar />
-        <div className="flex-1 flex flex-col">
-          <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-md">
+        <div className="flex-1 flex flex-col min-w-0">
+          <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b glass px-4">
             <SidebarTrigger />
-            <h1 className="text-lg font-semibold" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
-              College Portal
-            </h1>
+            <div className="flex items-center gap-2">
+              <div className="h-2 w-2 rounded-full bg-accent" />
+              <h1 className="text-sm font-semibold font-display capitalize">{role || 'Student'} Portal</h1>
+            </div>
           </header>
-          <main className="flex-1 p-4 md:p-6">
+          <main className="flex-1 p-4 md:p-6 overflow-x-hidden">
             {children}
           </main>
         </div>
