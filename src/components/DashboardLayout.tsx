@@ -89,14 +89,13 @@ const roleDisplayName: Record<string, string> = {
   parent: 'Parent',
 };
 
-// Mobile bottom tab bar — show top 5 items
 function MobileBottomBar({ items }: { items: NavItem[] }) {
   const location = useLocation();
   const bottomItems = items.slice(0, 5);
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 border-t bg-card/95 backdrop-blur-xl safe-area-bottom md:hidden">
-      <div className="flex items-center justify-around px-1 py-1.5">
+    <div className="fixed bottom-0 left-0 right-0 z-50 border-t bg-card/95 backdrop-blur-2xl safe-area-bottom md:hidden">
+      <div className="flex items-center justify-around px-1 py-1">
         {bottomItems.map((item) => {
           const isActive = item.url === '/dashboard'
             ? location.pathname === '/dashboard'
@@ -106,21 +105,19 @@ function MobileBottomBar({ items }: { items: NavItem[] }) {
               key={item.url}
               to={item.url}
               className={cn(
-                'flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 px-1 transition-all',
-                isActive
-                  ? 'text-primary'
-                  : 'text-muted-foreground'
+                'flex flex-1 flex-col items-center gap-0.5 rounded-lg py-1.5 px-1 transition-all',
+                isActive ? 'text-primary' : 'text-muted-foreground'
               )}
             >
               <div className={cn(
-                'flex h-8 w-8 items-center justify-center rounded-xl transition-all',
-                isActive && 'bg-primary/10 scale-110'
+                'flex h-8 w-8 items-center justify-center rounded-lg transition-all',
+                isActive && 'bg-primary/10'
               )}>
                 <item.icon className="h-[18px] w-[18px]" />
               </div>
               <span className={cn(
-                'text-[10px] font-medium leading-none',
-                isActive && 'font-semibold'
+                'text-[10px] leading-none',
+                isActive ? 'font-bold' : 'font-medium'
               )}>
                 {item.title}
               </span>
@@ -132,7 +129,6 @@ function MobileBottomBar({ items }: { items: NavItem[] }) {
   );
 }
 
-// Desktop sidebar
 function DesktopSidebar({ items, collapsed, setCollapsed }: { items: NavItem[]; collapsed: boolean; setCollapsed: (v: boolean) => void }) {
   const { role, profile, signOut, user } = useAuth();
   const navigate = useNavigate();
@@ -142,40 +138,35 @@ function DesktopSidebar({ items, collapsed, setCollapsed }: { items: NavItem[]; 
   return (
     <motion.aside
       initial={false}
-      animate={{ width: collapsed ? 72 : 260 }}
+      animate={{ width: collapsed ? 72 : 256 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="hidden md:flex flex-col border-r bg-sidebar h-screen sticky top-0 overflow-hidden"
+      className="hidden md:flex flex-col border-r border-sidebar-border bg-sidebar h-screen sticky top-0 overflow-hidden"
     >
-      {/* Logo */}
-      <div className="flex items-center gap-2.5 px-4 h-16 border-b border-sidebar-border shrink-0">
-        <div className={cn(
-          'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-lg transition-all',
-          isPrincipal ? 'bg-gradient-to-br from-secondary to-secondary/70' : 'bg-sidebar-primary'
-        )}>
-          {isPrincipal ? <Crown className="h-4 w-4 text-secondary-foreground" /> : <GraduationCap className="h-4 w-4 text-sidebar-primary-foreground" />}
+      <div className="flex items-center gap-2.5 px-4 h-14 border-b border-sidebar-border shrink-0">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary shadow-md shadow-primary/25">
+          <GraduationCap className="h-4 w-4 text-primary-foreground" />
         </div>
         <AnimatePresence>
           {!collapsed && (
             <motion.span
-              initial={{ opacity: 0, x: -8 }}
+              initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -8 }}
-              className="text-base font-bold text-sidebar-foreground font-display whitespace-nowrap"
+              exit={{ opacity: 0, x: -6 }}
+              className="text-sm font-bold text-sidebar-foreground font-display whitespace-nowrap tracking-tight"
             >
-              CampusHub
+              Campus<span className="text-sidebar-primary">Hub</span>
             </motion.span>
           )}
         </AnimatePresence>
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="ml-auto flex h-7 w-7 items-center justify-center rounded-lg text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors"
+          className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-sidebar-foreground/40 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
         >
           <ChevronLeft className={cn('h-4 w-4 transition-transform', collapsed && 'rotate-180')} />
         </button>
       </div>
 
-      {/* Navigation */}
-      <div className="flex-1 overflow-y-auto py-3 px-2.5">
+      <div className="flex-1 overflow-y-auto py-2 px-2">
         <div className="space-y-0.5">
           {items.map((item) => {
             const isActive = item.url === '/dashboard'
@@ -186,19 +177,19 @@ function DesktopSidebar({ items, collapsed, setCollapsed }: { items: NavItem[]; 
                 key={item.url}
                 to={item.url}
                 className={cn(
-                  'flex items-center gap-2.5 rounded-xl px-3 h-10 text-sm font-medium transition-all',
+                  'flex items-center gap-2.5 rounded-lg px-3 h-9 text-[13px] font-medium transition-all',
                   isActive
-                    ? 'bg-sidebar-accent text-sidebar-primary shadow-sm'
-                    : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/40'
+                    ? 'bg-sidebar-accent text-sidebar-primary'
+                    : 'text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/50'
                 )}
               >
-                <item.icon className={cn('h-[18px] w-[18px] shrink-0', isActive && 'text-sidebar-primary')} />
+                <item.icon className={cn('h-4 w-4 shrink-0', isActive && 'text-sidebar-primary')} />
                 <AnimatePresence>
                   {!collapsed && (
                     <motion.span
-                      initial={{ opacity: 0, x: -4 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -4 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
                       className="whitespace-nowrap"
                     >
                       {item.title}
@@ -211,38 +202,21 @@ function DesktopSidebar({ items, collapsed, setCollapsed }: { items: NavItem[]; 
         </div>
       </div>
 
-      {/* User info */}
-      <div className="border-t border-sidebar-border p-2.5 shrink-0">
-        <div className={cn(
-          'flex items-center gap-2.5 rounded-xl p-2.5',
-          isPrincipal ? 'bg-secondary/10' : 'bg-sidebar-accent/40'
-        )}>
-          <Avatar className="h-9 w-9 shrink-0">
-            {user?.user_metadata?.avatar_url && (
-              <AvatarImage src={user.user_metadata.avatar_url} />
-            )}
-            <AvatarFallback className={cn(
-              'text-xs font-semibold',
-              isPrincipal ? 'bg-secondary text-secondary-foreground' : 'bg-sidebar-primary text-sidebar-primary-foreground'
-            )}>
+      <div className="border-t border-sidebar-border p-2 shrink-0">
+        <div className="flex items-center gap-2.5 rounded-lg p-2">
+          <Avatar className="h-8 w-8 shrink-0">
+            {user?.user_metadata?.avatar_url && <AvatarImage src={user.user_metadata.avatar_url} />}
+            <AvatarFallback className="text-[10px] font-bold bg-sidebar-primary text-sidebar-primary-foreground">
               {(profile?.full_name || 'U').charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
           <AnimatePresence>
             {!collapsed && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex-1 overflow-hidden"
-              >
-                <p className="truncate text-sm font-medium text-sidebar-foreground">{profile?.full_name || 'User'}</p>
-                <div className="flex items-center gap-1">
-                  {isPrincipal && <Crown className="h-2.5 w-2.5 text-secondary" />}
-                  <p className="truncate text-[10px] uppercase tracking-wider text-sidebar-foreground/50 font-medium">
-                    {roleDisplayName[role || 'student']}
-                  </p>
-                </div>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1 overflow-hidden">
+                <p className="truncate text-xs font-semibold text-sidebar-foreground">{profile?.full_name || 'User'}</p>
+                <p className="truncate text-[10px] text-sidebar-foreground/40 font-medium">
+                  {roleDisplayName[role || 'student']}
+                </p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -250,7 +224,7 @@ function DesktopSidebar({ items, collapsed, setCollapsed }: { items: NavItem[]; 
         <Button
           variant="ghost"
           size="sm"
-          className="mt-1.5 w-full justify-start gap-2 text-xs text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent/40 rounded-xl"
+          className="mt-1 w-full justify-start gap-2 text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground hover:bg-sidebar-accent rounded-lg h-8"
           onClick={() => { signOut(); navigate('/'); }}
         >
           <LogOut className="h-3.5 w-3.5" />
@@ -261,12 +235,10 @@ function DesktopSidebar({ items, collapsed, setCollapsed }: { items: NavItem[]; 
   );
 }
 
-// Mobile slide-over drawer
 function MobileDrawer({ items, open, onClose }: { items: NavItem[]; open: boolean; onClose: () => void }) {
   const { role, profile, signOut, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const isPrincipal = role === 'principal';
 
   return (
     <AnimatePresence>
@@ -276,34 +248,31 @@ function MobileDrawer({ items, open, onClose }: { items: NavItem[]; open: boolea
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm md:hidden"
             onClick={onClose}
           />
           <motion.div
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 350 }}
             className="fixed left-0 top-0 bottom-0 z-50 w-[280px] bg-sidebar flex flex-col md:hidden"
           >
-            {/* Header */}
             <div className="flex items-center justify-between px-4 h-14 border-b border-sidebar-border">
-              <div className="flex items-center gap-2.5">
-                <div className={cn(
-                  'flex h-8 w-8 items-center justify-center rounded-xl shadow-lg',
-                  isPrincipal ? 'bg-gradient-to-br from-secondary to-secondary/70' : 'bg-sidebar-primary'
-                )}>
-                  {isPrincipal ? <Crown className="h-4 w-4 text-secondary-foreground" /> : <GraduationCap className="h-4 w-4 text-sidebar-primary-foreground" />}
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary shadow-md shadow-primary/25">
+                  <GraduationCap className="h-4 w-4 text-primary-foreground" />
                 </div>
-                <span className="text-base font-bold text-sidebar-foreground font-display">CampusHub</span>
+                <span className="text-sm font-bold text-sidebar-foreground font-display">
+                  Campus<span className="text-sidebar-primary">Hub</span>
+                </span>
               </div>
-              <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-xl text-sidebar-foreground/50 hover:bg-sidebar-accent/50">
+              <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-lg text-sidebar-foreground/40 hover:bg-sidebar-accent">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Nav items */}
-            <div className="flex-1 overflow-y-auto py-3 px-2.5">
+            <div className="flex-1 overflow-y-auto py-2 px-2">
               <div className="space-y-0.5">
                 {items.map((item) => {
                   const isActive = item.url === '/dashboard'
@@ -315,13 +284,13 @@ function MobileDrawer({ items, open, onClose }: { items: NavItem[]; open: boolea
                       to={item.url}
                       onClick={onClose}
                       className={cn(
-                        'flex items-center gap-3 rounded-xl px-3 h-11 text-sm font-medium transition-all',
+                        'flex items-center gap-3 rounded-lg px-3 h-10 text-[13px] font-medium transition-all',
                         isActive
                           ? 'bg-sidebar-accent text-sidebar-primary'
-                          : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/40'
+                          : 'text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/50'
                       )}
                     >
-                      <item.icon className="h-[18px] w-[18px]" />
+                      <item.icon className="h-4 w-4" />
                       <span>{item.title}</span>
                     </Link>
                   );
@@ -329,20 +298,17 @@ function MobileDrawer({ items, open, onClose }: { items: NavItem[]; open: boolea
               </div>
             </div>
 
-            {/* User */}
             <div className="border-t border-sidebar-border p-3">
-              <div className="flex items-center gap-2.5 rounded-xl p-2.5 bg-sidebar-accent/40">
-                <Avatar className="h-9 w-9">
-                  {user?.user_metadata?.avatar_url && (
-                    <AvatarImage src={user.user_metadata.avatar_url} />
-                  )}
-                  <AvatarFallback className="text-xs font-semibold bg-sidebar-primary text-sidebar-primary-foreground">
+              <div className="flex items-center gap-2.5 rounded-lg p-2.5">
+                <Avatar className="h-8 w-8">
+                  {user?.user_metadata?.avatar_url && <AvatarImage src={user.user_metadata.avatar_url} />}
+                  <AvatarFallback className="text-[10px] font-bold bg-sidebar-primary text-sidebar-primary-foreground">
                     {(profile?.full_name || 'U').charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 overflow-hidden">
-                  <p className="truncate text-sm font-medium text-sidebar-foreground">{profile?.full_name || 'User'}</p>
-                  <p className="truncate text-[10px] uppercase tracking-wider text-sidebar-foreground/50 font-medium">
+                  <p className="truncate text-xs font-semibold text-sidebar-foreground">{profile?.full_name || 'User'}</p>
+                  <p className="truncate text-[10px] text-sidebar-foreground/40 font-medium">
                     {roleDisplayName[role || 'student']}
                   </p>
                 </div>
@@ -350,7 +316,7 @@ function MobileDrawer({ items, open, onClose }: { items: NavItem[]; open: boolea
               <Button
                 variant="ghost"
                 size="sm"
-                className="mt-1.5 w-full justify-start gap-2 text-xs text-sidebar-foreground/50 hover:text-sidebar-foreground rounded-xl"
+                className="mt-1 w-full justify-start gap-2 text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground rounded-lg h-8"
                 onClick={() => { signOut(); navigate('/'); onClose(); }}
               >
                 <LogOut className="h-3.5 w-3.5" /> Sign Out
@@ -365,49 +331,34 @@ function MobileDrawer({ items, open, onClose }: { items: NavItem[]; open: boolea
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const { role, profile, user } = useAuth();
-  const isPrincipal = role === 'principal';
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const items = navByRole[role || 'student'] || navByRole.student;
 
   return (
     <div className="min-h-[100dvh] flex w-full bg-background">
-      {/* Desktop sidebar */}
       <DesktopSidebar items={items} collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} />
-
-      {/* Mobile drawer */}
       <MobileDrawer items={items} open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-      {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top header */}
-        <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b bg-card/80 backdrop-blur-xl px-4">
-          {/* Mobile menu button */}
+        <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b bg-card/80 backdrop-blur-2xl px-4">
           <button
             onClick={() => setDrawerOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border bg-background/80 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border bg-background md:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>
 
           <div className="flex items-center gap-2">
-            <div className={cn('h-2 w-2 rounded-full', isPrincipal ? 'bg-secondary' : 'bg-accent')} />
-            <h1 className="text-sm font-semibold font-display">
+            <h1 className="text-sm font-bold font-display text-foreground">
               {roleDisplayName[role || 'student']} Portal
             </h1>
           </div>
 
           <div className="ml-auto flex items-center gap-2">
-            {isPrincipal && (
-              <div className="hidden sm:flex items-center gap-1.5 rounded-full bg-secondary/10 px-3 py-1.5 text-xs font-semibold text-secondary">
-                <Crown className="h-3 w-3" /> Principal
-              </div>
-            )}
             <Avatar className="h-8 w-8 md:hidden">
-              {user?.user_metadata?.avatar_url && (
-                <AvatarImage src={user.user_metadata.avatar_url} />
-              )}
-              <AvatarFallback className="text-[10px] font-semibold bg-primary text-primary-foreground">
+              {user?.user_metadata?.avatar_url && <AvatarImage src={user.user_metadata.avatar_url} />}
+              <AvatarFallback className="text-[10px] font-bold bg-primary text-primary-foreground">
                 {(profile?.full_name || 'U').charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -419,7 +370,6 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         </main>
       </div>
 
-      {/* Mobile bottom tab bar */}
       <MobileBottomBar items={items} />
     </div>
   );
