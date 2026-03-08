@@ -16,7 +16,8 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Building2, Plus, Search, Pencil, Trash2, Users, GraduationCap, Crown, UserPlus, Copy, Check } from 'lucide-react';
+import { Building2, Plus, Search, Pencil, Trash2, Users, GraduationCap, Crown, UserPlus, Copy, Check, ChevronRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
