@@ -11,6 +11,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 import DashboardHome from "./pages/dashboard/DashboardHome";
 import DepartmentsPage from "./pages/dashboard/DepartmentsPage";
+import DepartmentDetailPage from "./pages/dashboard/DepartmentDetailPage";
 import FacultyPage from "./pages/dashboard/FacultyPage";
 import StudentsPage from "./pages/dashboard/StudentsPage";
 import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
