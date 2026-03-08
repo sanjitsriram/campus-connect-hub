@@ -85,13 +85,13 @@ const SelectRole = () => {
 
         <button
           onClick={handleSubmit}
-          disabled={!selected || loading}
+          disabled={!selected || submitting}
           className={cn(
             'btn-gradient h-11 w-full rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]',
-            (!selected || loading) && 'opacity-50 pointer-events-none'
+            (!selected || submitting) && 'opacity-50 pointer-events-none'
           )}
         >
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Continue <ArrowRight className="h-4 w-4" /></>}
+          {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Continue <ArrowRight className="h-4 w-4" /></>}
         </button>
 
         <p className="mt-4 text-center text-[11px] text-muted-foreground/50">
