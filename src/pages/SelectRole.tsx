@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -17,16 +17,23 @@ const roles = [
 ];
 
 const SelectRole = () => {
-  const { user } = useAuth();
+  const { user, role, loading } = useAuth();
   const [selected, setSelected] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
+
+  // Redirect if user already has a role
+  useEffect(() => {
+    if (!loading && role) {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [loading, role, navigate]);
 
   const handleSubmit = async () => {
     if (!selected || !user) return;
-    setLoading(true);
-    const { error } = await supabase.from('user_roles').insert({ user_id: user.id, role: selected as any });
-    setLoading(false);
+    setSubmitting(true);
+    const { error } = await supabase.rpc('assign_first_role', { _user_id: user.id, _role: selected as any });
+    setSubmitting(false);
     if (error) { toast.error('Failed to assign role'); return; }
     toast.success('Role assigned!');
     window.location.href = '/dashboard';
@@ -78,13 +85,13 @@ const SelectRole = () => {
 
         <button
           onClick={handleSubmit}
-          disabled={!selected || loading}
+          disabled={!selected || submitting}
           className={cn(
             'btn-gradient h-11 w-full rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]',
-            (!selected || loading) && 'opacity-50 pointer-events-none'
+            (!selected || submitting) && 'opacity-50 pointer-events-none'
           )}
         >
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Continue <ArrowRight className="h-4 w-4" /></>}
+          {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Continue <ArrowRight className="h-4 w-4" /></>}
         </button>
 
         <p className="mt-4 text-center text-[11px] text-muted-foreground/50">
