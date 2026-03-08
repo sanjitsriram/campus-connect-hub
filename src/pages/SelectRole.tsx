@@ -2,19 +2,18 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
-import { Button } from '@/components/ui/button';
 import { GraduationCap, Crown, BookOpen, Building2, Settings, Users, Loader2, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const roles = [
-  { value: 'principal', label: 'Principal', icon: Crown, emoji: '👑', desc: 'Full institution oversight', border: 'hover:border-secondary/60' },
-  { value: 'admin', label: 'Admin', icon: Settings, emoji: '⚙️', desc: 'System administration', border: 'hover:border-primary/60' },
-  { value: 'hod', label: 'Head of Dept', icon: Building2, emoji: '🏛️', desc: 'Department management', border: 'hover:border-accent/60' },
-  { value: 'professor', label: 'Professor', icon: BookOpen, emoji: '👨‍🏫', desc: 'Teaching & grading', border: 'hover:border-primary/60' },
-  { value: 'student', label: 'Student', icon: GraduationCap, emoji: '🎓', desc: 'Academic portal', border: 'hover:border-accent/60' },
-  { value: 'parent', label: 'Parent', icon: Users, emoji: '👪', desc: 'Progress tracking', border: 'hover:border-secondary/60' },
+  { value: 'principal', label: 'Principal', emoji: '👑', desc: 'Full institution oversight', gradient: 'from-secondary/15 to-accent/8' },
+  { value: 'admin', label: 'Admin', emoji: '⚙️', desc: 'System administration', gradient: 'from-primary/15 to-secondary/8' },
+  { value: 'hod', label: 'Head of Dept', emoji: '🏛️', desc: 'Department management', gradient: 'from-accent/15 to-primary/8' },
+  { value: 'professor', label: 'Professor', emoji: '👨‍🏫', desc: 'Teaching & grading', gradient: 'from-primary/12 to-accent/6' },
+  { value: 'student', label: 'Student', emoji: '🎓', desc: 'Academic portal', gradient: 'from-accent/12 to-secondary/6' },
+  { value: 'parent', label: 'Parent', emoji: '👪', desc: 'Progress tracking', gradient: 'from-secondary/12 to-primary/6' },
 ];
 
 const SelectRole = () => {
@@ -34,9 +33,12 @@ const SelectRole = () => {
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-background p-4">
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center p-4 relative">
+      {/* Soft blur backgrounds */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[400px] w-[600px] rounded-full bg-primary/5 blur-[120px]" />
+        <div className="absolute top-[15%] left-1/2 -translate-x-1/2 h-[400px] w-[500px] rounded-full bg-primary/6 blur-[140px]" />
+        <div className="absolute bottom-[10%] left-[10%] h-[250px] w-[300px] rounded-full bg-accent/5 blur-[100px]" />
+        <div className="absolute top-[40%] right-[5%] h-[200px] w-[250px] rounded-full bg-secondary/5 blur-[80px]" />
       </div>
 
       <motion.div
@@ -46,14 +48,14 @@ const SelectRole = () => {
         className="relative z-10 w-full max-w-md"
       >
         <div className="text-center mb-8">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/25">
-            <GraduationCap className="h-6 w-6 text-primary-foreground" />
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl btn-gradient">
+            <GraduationCap className="h-6 w-6 text-white" />
           </div>
           <h1 className="text-2xl font-extrabold font-display">Select Your Role</h1>
           <p className="mt-2 text-sm text-muted-foreground">Choose how you'll use CampusHub</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 mb-6">
+        <div className="grid grid-cols-2 gap-3 mb-6">
           {roles.map((r, i) => (
             <motion.button
               key={r.value}
@@ -62,11 +64,9 @@ const SelectRole = () => {
               transition={{ delay: i * 0.04 }}
               onClick={() => setSelected(r.value)}
               className={cn(
-                'flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-center transition-all active:scale-[0.97]',
-                r.border,
-                selected === r.value
-                  ? 'border-primary bg-primary/5 shadow-md'
-                  : 'border-border bg-card'
+                'glass-card flex flex-col items-center gap-2 rounded-2xl p-5 text-center transition-all active:scale-[0.97]',
+                `bg-gradient-to-br ${r.gradient}`,
+                selected === r.value && 'border-primary/50 shadow-lg shadow-primary/10 !bg-primary/8'
               )}
             >
               <span className="text-2xl">{r.emoji}</span>
@@ -76,13 +76,16 @@ const SelectRole = () => {
           ))}
         </div>
 
-        <Button
+        <button
           onClick={handleSubmit}
           disabled={!selected || loading}
-          className="h-11 w-full rounded-lg text-sm font-semibold shadow-lg shadow-primary/20 transition-all active:scale-[0.98] gap-2"
+          className={cn(
+            'btn-gradient h-11 w-full rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]',
+            (!selected || loading) && 'opacity-50 pointer-events-none'
+          )}
         >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Continue <ArrowRight className="h-4 w-4" /></>}
-        </Button>
+        </button>
 
         <p className="mt-4 text-center text-[11px] text-muted-foreground/50">
           You can change this later in settings
