@@ -25,7 +25,7 @@ const SelectRole = () => {
   const handleSubmit = async () => {
     if (!selected || !user) return;
     setLoading(true);
-    const { error } = await supabase.from('user_roles').insert({ user_id: user.id, role: selected as any });
+    const { error } = await supabase.rpc('assign_first_role', { _user_id: user.id, _role: selected as any });
     setLoading(false);
     if (error) { toast.error('Failed to assign role'); return; }
     toast.success('Role assigned!');
