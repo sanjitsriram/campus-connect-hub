@@ -256,7 +256,7 @@ export default function DepartmentsPage() {
                         <span className="text-muted-foreground">{hodName}</span>
                       </div>
                     ) : canManage ? (
-                      <Button variant="outline" size="sm" className="h-7 text-xs gap-1.5" onClick={() => openAssignHod(dept)}>
+                      <Button variant="outline" size="sm" className="h-7 text-xs gap-1.5" onClick={(e) => { e.stopPropagation(); openAssignHod(dept); }}>
                         <UserPlus className="h-3 w-3" /> Assign HOD
                       </Button>
                     ) : (
