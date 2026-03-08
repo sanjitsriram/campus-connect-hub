@@ -224,7 +224,8 @@ export default function DepartmentsPage() {
           {filtered.map(dept => {
             const hodName = getHodName((dept as any).hod_user_id);
             return (
-              <Card key={dept.id} className="border-border/50 hover:border-border transition-colors group">
+              <Card key={dept.id} className="border-border/50 hover:border-border transition-colors group cursor-pointer"
+                onClick={() => navigate(`/dashboard/departments/${dept.id}`)}>
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/8 text-primary font-bold font-display text-xs">
