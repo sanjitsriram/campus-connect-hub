@@ -23,7 +23,6 @@ const navByRole: Record<string, NavItem[]> = {
     { title: 'Attendance', url: '/dashboard/attendance', icon: ClipboardList },
     { title: 'Results', url: '/dashboard/grades', icon: FileText },
     { title: 'Finances', url: '/dashboard/fees', icon: CreditCard },
-    { title: 'Timetable', url: '/dashboard/timetable', icon: Clock },
     { title: 'Events', url: '/dashboard/events', icon: Calendar },
     { title: 'Notices', url: '/dashboard/notices', icon: Bell },
     { title: 'Analytics', url: '/dashboard/analytics', icon: BarChart3 },
